@@ -1,0 +1,1131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>
+Nannaphat Chaichana Portfolio
+</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+--bg: #0A0D12;
+--panel: #12161F;
+--panel-2: #171C27;
+--accent: #E3A008;
+
+--teal: #33C9B0;
+--text: #F3F5F7;
+--muted: #98A1B2;
+--line: #293142
+}
+
+* {
+box-sizing: border-box
+}
+
+html {
+scroll-behavior: smooth
+}
+
+body {
+margin: 0;
+background: radial-gradient(circle at 85% 0, #1c2b32 0, #0A0D12 42%);
+color: var(--text);
+font: 15px/1.7 Inter, system-ui, sans-serif
+
+}
+
+button,
+a {
+font: inherit
+}
+
+.shell {
+max-width: 1080px;
+margin: auto;
+padding: 0 22px
+}
+
+.header {
+position: sticky;
+top: 0;
+z-index: 5;
+background: #0A0D12eF;
+backdrop-filter: blur(18px);
+border-bottom: 1px solid var(--line)
+
+}
+
+.nav {
+min-height: 70px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 20px
+}
+
+.brand {
+font: 600 13px 'IBM Plex Mono';
+color: var(--accent);
+letter-spacing: .1em
+}
+
+.navlinks {
+display: flex;
+gap: 5px;
+flex-wrap: wrap
+
+}
+
+.navlinks button,
+.linkbtn {
+cursor: pointer;
+border: 1px solid transparent;
+background: none;
+color: var(--muted);
+padding: 8px 12px;
+border-radius: 8px
+}
+
+.navlinks button:hover,
+.navlinks .active,
+.linkbtn:hover {
+color: var(--text);
+border-color: var(--accent);
+background: var(--panel-2)
+}
+
+.page {
+display: none;
+min-height: 70vh;
+padding: 55px 0
+}
+
+.page.active {
+display: block;
+animation: in .3s ease
+}
+
+@keyframes in {
+from {
+opacity: 0;
+transform: translateY(8px)
+}
+
+to {
+opacity: 1;
+transform: none
+
+}
+}
+
+h1,
+h2,
+h3 {
+font-family: 'Space Grotesk', sans-serif
+}
+
+h1 {
+font-size: clamp(3rem, 8vw, 6.5rem);
+line-height: 1;
+margin: 14px 0
+}
+
+h2 {
+font-size: 2.4rem;
+margin: 8px 0 25px
+}
+
+.kicker {
+font: 600 12px 'IBM Plex Mono';
+letter-spacing: .14em;
+text-transform: uppercase;
+color: var(--teal)
+}
+
+.lead,
+.muted {
+color: var(--muted)
+}
+
+.lead {
+font-size: 1.18rem;
+max-width: 680px
+}
+
+.hero {
+min-height: 70vh;
+display: grid;
+
+align-content: center
+}
+
+.gold {
+color: var(--accent)
+}
+
+.actions {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+margin: 22px 0
+}
+
+.btn {
+cursor: pointer;
+border: 0;
+border-radius: 9px;
+padding: 11px 17px;
+background: var(--accent);
+color: #10130e;
+font-weight: 700
+}
+
+.btn.alt {
+background: transparent;
+border: 1px solid var(--teal);
+color: var(--teal)
+}
+
+.badges,
+.filters {
+display: flex;
+gap: 8px;
+
+flex-wrap: wrap
+}
+
+.badge,
+.tag {
+display: inline-block;
+border: 1px solid #33c9b088;
+border-radius: 99px;
+color: var(--teal);
+padding: 4px 10px;
+font: 12px 'IBM Plex Mono'
+}
+
+.featured {
+margin-top: 28px
+}
+
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, 
+
+minmax(245px, 1fr));
+gap: 16px
+}
+
+.card,
+.detail,
+.metric {
+background: linear-gradient(145deg, #171c27dd, #12161fee);
+border: 1px solid var(--line);
+border-radius: 15px;
+padding: 20px;
+box-shadow: 0 15px 40px #0004
+}
+
+.card {
+cursor: pointer
+}
+
+.card:hover {
+
+border-color: var(--teal);
+transform: translateY(-2px)
+}
+
+.card h3 {
+margin: 10px 0 4px
+}
+
+.meta {
+color: var(--accent);
+font: 12px 'IBM Plex Mono'
+}
+
+.sectionhead {
+display: flex;
+justify-content: space-between;
+align-items: end;
+gap: 20px;
+margin-bottom: 22px
+}
+
+
+.filter {
+cursor: pointer;
+border: 1px solid var(--line);
+background: var(--panel);
+color: var(--muted);
+border-radius: 99px;
+padding: 7px 12px
+}
+
+.filter.active {
+color: var(--text);
+border-color: var(--accent)
+}
+
+.detail h1 {
+font-size: clamp(2.2rem, 6vw, 4.5rem)
+}
+
+.detailgrid {
+
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 18px
+}
+
+.metrics {
+display: grid;
+gap: 8px
+}
+
+.metric {
+padding: 10px 12px;
+border-radius: 10px
+}
+
+.metric strong {
+display: block;
+color: var(--accent);
+font: 600 1.2rem/1.2 'Space Grotesk'
+}
+
+
+.code {
+white-space: pre-wrap;
+overflow: auto;
+background: #07090d;
+border: 1px solid #29424a;
+border-radius: 10px;
+padding: 15px;
+color: #8ee9d8;
+font: 13px/1.6 'IBM Plex Mono'
+}
+
+.visual {
+height: 150px;
+display: grid;
+place-items: center;
+text-align: center;
+border: 1px dashed #33c9b088;
+border-radius: 12px;
+color: var(--teal);
+
+background: linear-gradient(135deg, #172b31, #0c1219)
+}
+
+.ext a {
+color: var(--accent);
+margin-right: 15px
+}
+
+.connect-home {
+margin: 25px 0 10px;
+padding: 26px 28px;
+border: 1px solid #E3A00888;
+border-radius: 16px;
+background: linear-gradient(135deg, #171c27, #102b2d);
+box-shadow: 0 18px 48px #0005
+}
+
+.connect-home h2 {
+
+margin: 6px 0 8px;
+font-size: 2rem
+}
+
+.connect-home .contactline {
+display: flex;
+gap: 18px;
+flex-wrap: wrap;
+color: var(--muted);
+font: 13px "IBM Plex Mono"
+}
+
+.connect-home .contactline a {
+color: var(--text)
+}
+
+.connect {
+border: 1px solid #33C9B066;
+background: linear-gradient(135deg, #171c27, #102b2d);
+
+padding: 28px;
+border-radius: 16px;
+margin-top: 22px
+}
+
+.contactrow {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+padding: 12px 0;
+border-bottom: 1px solid var(--line)
+}
+
+.contactrow:last-child {
+border-bottom: 0
+}
+
+.contactlabel {
+color: var(--muted);
+
+font: 12px "IBM Plex Mono";
+text-transform: uppercase;
+letter-spacing: .08em
+}
+
+.contactvalue {
+color: var(--text)
+}
+
+.copy {
+cursor: pointer;
+background: transparent;
+border: 1px solid var(--teal);
+color: var(--teal);
+border-radius: 7px;
+padding: 5px 9px;
+font-size: 12px
+}
+
+.certimg {
+
+height: 130px;
+margin-bottom: 13px
+}
+
+.skillcard {
+cursor: pointer
+}
+
+.skillcard h3 {
+color: var(--text)
+}
+
+footer {
+border-top: 1px solid var(--line);
+padding: 25px 0;
+color: var(--muted)
+}
+
+@media(max-width:680px) {
+.nav {
+
+align-items: flex-start;
+flex-direction: column;
+padding: 12px 0
+}
+
+.page {
+padding: 35px 0
+}
+
+.detailgrid {
+grid-template-columns: 1fr
+}
+
+.sectionhead {
+display: block
+}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+<div class="shell nav">
+<div class="brand">
+NANNAPHAT STUDIO
+</div>
+<nav class="navlinks">
+<button data-page="home">
+Home
+</button>
+<button data-page="projects">
+Projects
+</button>
+<button data-page="skills">
+Skills
+</button>
+<button data-page="certificates">
+Certificates
+</button>
+<button data-page="contact">
+About / Contact
+
+</button>
+</nav>
+</div>
+</header>
+<main class="shell">
+<section class="page" id="home">
+<div class="hero">
+<div class="kicker">
+·AVAILABLE FOR HIRE
+</div>
+<h1>
+<span class="gold"> Nannaphat Chaichana </span>
+<span class="white"> Portfolio. </span>
+</h1>
+<p class="lead">
+Aspiring Statistics and Data Analysis graduate (B.Sc.,Silpakorn University) with a solid foundation and practical skills in R, Python, SQL. Hands-On experience in statistical modeling and building interactive dashboards with Power BI and Tableau. Published undergraduate researcher eager to learn, grow, and turn complex data into actionable visual insights for the team.
+</p>
+<div class="badges">
+<span class="badge">
+R
+</span>
+<span class="badge">
+Python
+</span>
+<span class="badge">
+SQL
+</span>
+<span class="badge">
+Power BI
+</span>
+<span class="badge">
+Tableau
+</span>
+<span class="badge">
+Time Series
+</span>
+<span class="badge">
+SPC
+</span>
+<span class="badge">
+ML / AI
+</span>
+</div>
+
+<div class="actions">
+<button class="btn" data-page="projects">
+Explore projects →
+</button>
+<button class="btn alt" data-page="contact">
+Get In Touch
+</button>
+</div>
+<div class="featured">
+<div class="kicker">
+Featured case studies
+</div>
+<div class="grid" id="featuredGrid">
+</div>
+</div>
+
+</div>
+</section>
+<section class="page" id="projects">
+<div class="sectionhead">
+<div>
+<div class="kicker">
+Selected work
+</div>
+<h2>
+Projects
+</h2>
+</div>
+<p class="muted">
+Default view: All projects
+</p>
+</div>
+<div class="filters" id="filters">
+</div>
+<div class="grid" id="projectGrid">
+</div>
+
+</section>
+<section class="page" id="detail">
+<div class="detail">
+<button class="linkbtn" id="back">
+← Back to projects
+</button>
+<div id="detailContent">
+</div>
+</div>
+</section>
+<section class="page" id="skills">
+<div class="kicker">
+Capabilities
+</div>
+<h2>
+Skills Summary
+</h2>
+<p class="muted">
+Click a skill to navigate to Projects and filter related work.
+
+</p>
+<div class="grid" id="skillGrid">
+</div>
+</section>
+<section class="page" id="certificates">
+<div class="kicker">
+Credentials & awards
+</div>
+<h2>
+Certificates / Awards
+</h2>
+<div class="grid">
+<article class="card">
+<div class="visual certimg" style="height: 220px; padding: 0; overflow: hidden; background: #0c1219;">
+  <img src="IEnetwork2026.jpg" alt="Certificate" style="width: 100%; height: 100%; object-fit: contain;">
+</div>
+<span class="tag">
+The 44th Industrial Engineering Network Conference (2026)
+</span>
+<span class="tag">
+Published
+</span>
+<h3>
+Enhanced Nonparametric Process Monitoring Using Double Weighted Moving Average Signed-Rank Charts with Fast Initial Response.
+</h3>
+<p class="muted">
+Thai Industrial Engineering Network Journal, Volume 12, Issue 2 (July-December 2026).
+</p>
+</article>
+<article class="card">
+<div class="visual certimg" style="height: 220px; padding: 0; overflow: hidden; background: #0c1219;">
+  <img src="SRC17th.jpg" alt="Certificate" style="width: 100%; height: 100%; object-fit: contain;">
+</div>
+<span class="tag">
+The 17th Science Research Conference (2026)
+</span>
+<h3>
+Factors of Dormitory Quality Affecting Students' Satisfaction: A Case Study of Silpakorn University Dormitories, Sanamchandra Palace Campus, Nakhon Pathom
+</h3>
+<p class="muted">
+Award : Good Oral Presentation
+</p>
+</article>
+<article class="card">
+<div class="visual certimg">
+  Drop image here
+</div>
+<span class="tag"></span>
+<h3></h3>
+<p class="muted"></p>
+</article>
+<article class="card">
+<div class="visual certimg">
+  Drop image here
+</div>
+<span class="tag"></span>
+<h3></h3>
+<p class="muted"></p>
+</article>
+</div>
+</section>
+
+<!-- หน้าเนื้อหา About แบบเต็ม (ซ่อนไว้ก่อน จะแสดงเฉพาะตอนกดคลิกการ์ด) -->
+<section class="page" id="about-detail">
+  <div class="detail">
+    <button class="linkbtn" onclick="goToPage('contact')">← Back to About</button>
+    <div style="margin-top: 20px;">
+      <div class="kicker">Personal Story & Journey</div>
+      <h1>Nannaphat Chaichana</h1>
+      <p class="lead">Currently based in Chiang Mai and ready to relocate to Bangkok for a Data Analyst role or others related.</p>
+      
+      <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 15px;">
+        <p class="muted">I like to think of people as lamps of different shapes and colors. I am simply one of them. I entered Silpakorn University with a straightforward hope to graduate and find a decent job. You might recall three or four years ago, when modern AI and chatbots first broke into the mainstream. Everyone was saying this was the golden field, high pay, great demand, a bright future ahead. I jumped in with that exact excitement.</p>
+        <p class="muted">Then, over the past couple of years, AI evolved so rapidly that it honestly made me stop and wonder: 'What can I even do that still matters?' Instead of freezing, I decided to adapt. I began integrating AI into my workflows, experimenting with whatever could enhance my projects, and pushing myself to absorb everything university had to offer. R, Python, SQL, Excel, and interactive dashboards in Power BI.</p>
+        <p class="muted">People often ask why I didn't take an internship. While my peers were interning, I was sitting alongside my professor, obsessively debugging R code for an upcoming research conference. We built DEWMA and DHWMA models, integrated Signed-Rank statistics, and layered on FIR and MFIR features. During those months, I practically lived and breathed that code.</p>
+        <p class="muted">That decision paid off. Our research was published in an academic journal, a first in my life. I have zero regrets about skipping a conventional internship. I might not know every single detail about control charts today, but back then, I knew more about them than anyone else in my cohort. When I started, I knew virtually nothing about that topic either. Yet, through raw persistence, I took it all the way to publication.</p>
+        <p class="muted">I am not lagging behind, nor am I ahead of everyone else. I am just someone in the middle, moving at my own pace in a fast-changing world. But if there is one thing that research taught me, it even when I start from scratch, if I am given the chance, I will figure it out.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- หน้าหลัก About / Contact ที่มีการ์ดคลิกได้ และกล่อง Connect อยู่ข้างในอย่างถูกต้อง -->
+<section class="page" id="contact">
+  <div class="kicker">
+    The person behind the analysis
+  </div>
+  <h2>
+    About Me / Contact
+  </h2>
+  <div class="about-stack" style="display: flex; flex-direction: column; gap: 20px;">
+
+    <article class="card" onclick="goToPage('about-detail')" style="cursor: pointer;">
+      <span class="tag">About Me</span>
+      <h3 style="margin-top: 10px;">
+        Nannaphat Chaichana ↗
+      </h3>
+      <p class="muted">
+        I like to think of people as lamps of different shapes and colors. I am not lagging behind, nor am I ahead of everyone else. I am just someone in the middle, moving at my own pace in a fast-changing world. But if there is one thing that research taught me, even when I start from scratch, if I am given the chance, I will figure it out.
+      </p>
+      <p class="meta" style="margin-top: 15px;">Read full →</p>
+    </article>
+
+    <div class="connect">
+      <div class="kicker">
+        Open to meaningful work
+      </div>
+      <h3>
+        Get In Touch
+      </h3>
+      <p class="muted">
+        Have a project, research idea, or opportunity? Reach out directly.
+      </p>
+      <div class="contactrow">
+        <span>
+          <span class="contactlabel">
+            Email
+          </span>
+          <br>
+          <a class="contactvalue" href="mailto:nannaphatchaichana1@gmail.com">
+            nannaphatchaichana1@gmail.com
+          </a>
+        </span>
+        <button class="copy" data-copy="nannaphatchaichana1@gmail.com">
+          Copy
+        </button>
+      </div>
+      <div class="contactrow">
+        <span>
+          <span class="contactlabel">
+            Telegram / Phone
+          </span>
+          <br>
+          <a class="contactvalue" href="https://t.me/NannaphatC" target="_blank">
+            @NannaphatC
+          </a>
+           · 
+          <a class="contactvalue" href="tel:+66806837184">
+            080 683 7184
+          </a>
+        </span>
+      </div>
+      <div class="contactrow">
+        <span>
+          <span class="contactlabel">
+            Location
+          </span>
+          <br>
+          <span class="contactvalue">
+            Chiang Mai / Bangkok, Thailand
+          </span>
+          <br>
+          <small class="muted">
+            Open to relocation to Bangkok
+          </small>
+        </span>
+      </div>
+      <div class="contactrow">
+        <span>
+          <span class="contactlabel">
+            Professional links
+          </span>
+          <br>
+<!-- LinkedIn ตามที่เตงพิมพ์มาเมื่อกี้ -->
+    <a class="contactvalue" href="https://www.linkedin.com/in/nannaphat-chaichana" target="_blank">
+      LinkedIn ↗
+      </a>
+      </span>
+      </div>
+    </div>
+
+  </div>
+</section>
+</main>
+<footer class="shell">
+© 2026 Nannaphat Studio · Self-contained portfolio
+</footer>
+<script>
+const projects = [{
+  id: 'dewma',
+  title: 'Enhanced Nonparametric Process Monitoring Using Double Weighted Moving Average Signed-Rank Charts with Fast Initial Response.',
+  cats: ['SPC', 'Control Charts', 'ML/AI'],
+  tools: 'R · Statistical Process Control · Monte Carlo Simulations · Laplace Distributions',
+  desc: 'Advanced nonparametric control charts integrating FIR and MFIR mechanisms with double-smoothing structures to detect subtle process shifts under heavy-tailed conditions.',
+  problem: 'Traditional Shewhart-type charts and standard parametric models struggle to detect small-to-moderate process shifts and fail when underlying assumptions of normality are violated (e.g., heavy-tailed Laplace distributions).',
+  method: 'Evaluated DHWMA-SR and DEWMA-SR charts combined with Fast Initial Response (FIR) and Modified Fast Initial Response (MFIR) mechanisms. Conducted extensive Monte Carlo simulations (10,000 runs) under Laplace distributions with varying location/scale parameters and smoothing constants.',
+  result:'MFIR DHWMA-SR consistently achieved the lowest Out-of-Control Average Run Length (ARL1) and superior early-stage detection sensitivity compared to the DEWMA-SR family and traditional baselines.',
+  code:  'https://github.com/ใส่ยูสเซอร์และชื่อเรโปของเตงที่นี่',
+  //image: '<div style="padding: 20px; background: #0c1219; border-radius: 8px; text-align: center;"><span class="tag">Research Preview</span><p class="muted" style="margin-top:10px;">Monte Carlo Simulation & ARL Performance Analysis</p></div>',
+  links: [
+    { text: 'Research Paper Link', url: '#' }
+  ],
+  metrics: [
+    ['Evaluation', '10,000 Monte Carlo runs'],
+    ['Target ARL0', '370 (In-control)'],
+    ['Best Performer', 'MFIR DHWMA-SR']
+  ]
+}, {
+id: 'dormitory-satisfaction',
+  title: 'Factors of Dormitory Quality Affecting Students\' Satisfaction: A Case Study of Silpakorn University Dormitories, Sanamchandra Palace Campus',
+  cats: ['Descriptive', 'Survey', 'Multiple Linear Regression', 'SPC'],
+  tools: 'R · SPSS · Stratified Sampling · Multiple Linear Regression',
+  desc: 'Investigated key dormitory quality factors influencing student satisfaction using multiple linear regression and hypothesis testing.',
+  problem: 'Understanding student housing satisfaction is crucial for university facility management, yet fragmented feedback makes prioritizing improvements difficult.',
+  method: 'Conducted a stratified random sampling of 202 students from 2,242 residents. Analyzed 5 quality dimensions (Hygiene, Facilities, Services, Amenities, Safety) using descriptive statistics, group comparisons, and Multiple Linear Regression.',
+  result: 'Identified that quality factors explain 54.3% of total satisfaction variance (R² = 0.543), with Safety (β = 0.402) and Facilities (β = 0.247) being the most dominant predictors.',
+  code: ' ',
+  image: '<img src="radagraph.jpg" alt="Project Preview" style="width: 100%; max-height: 450px; border-radius: 8px; object-fit: cover; display: block; margin: 10px 0;">',
+  links: [ ],
+  metrics: [
+    ['Sample Size', '202 Students (Stratified)'],
+    ['Model Fit', 'R² = 0.543 (54.3% variance)'],
+    ['Top Factor', 'Safety (β = 0.402)']
+  ]
+}, {
+  id: 'palm-oil-forecast',
+  title: 'Crude Palm Oil Yield Forecasting - Trang Province (Time Series Analysis)',
+  cats: ['Time Series', 'Forecasting', 'R'],
+  tools: 'R · Holt-Winters · Seasonal ARIMA (SARIMA) · ADF Test · ACF/PACF',
+  desc: 'Analyzed 65 months of crude palm oil production data (Jan 2020 - May 2025) to evaluate and compare forecasting performance using Holt-Winters and SARIMA models.',
+  problem: 'Agricultural yields fluctuate heavily due to seasonal patterns, making accurate future yield predictions essential for industrial planning and resource allocation.',
+  method: 'Processed 65 monthly records from data.go.th. Applied time-series decomposition, stationarity testing (ADF test, differencing), and ACF/PACF analysis. Built and evaluated Holt-Winters and auto.arima (SARIMA) models using train/test splits.',
+  result: 'SARIMA outperformed Holt-Winters with significantly lower error metrics (RMSE: 1850.597 vs 2474.142, MAPE: 15.934% vs 23.338%), successfully generating a robust 7-month production forecast.',
+  
+  // ใส่โค้ด R ของจริงจากรายงานที่เตงทำมาลงไปตรงนี้ได้เลย
+  code: 'https://github.com/ใส่ยูสเซอร์และชื่อเรโปของเตงที่นี่',
+  image: '',
+  links: [],
+  
+  metrics: [
+    ['Data Span', '65 Months (Jan 2020 – May 2025)'],
+    ['Best Model', 'SARIMA (MAPE: 15.934%)'],
+    ['Forecast Horizon', '7-Month Production (June–Dec 2025)']
+  ]
+
+}, {
+  id: 'airbnb-nyc',
+  title: 'Airbnb in New York City 2019: Big Data Analysis & Predictive Modeling',
+  cats: ['ML/AI', 'EDA', 'Descriptive', 'Cleaning', 'Linear Regression', 'Decision Tree Regression'],
+  tools: 'Python · Pandas · Machine learning · Scikit-Learn · Linear & Decision Tree Regression',
+  desc: 'Analyzed 48,895 Airbnb listings in NYC to uncover pricing patterns across boroughs/room types and evaluated regression models for price prediction.',
+  problem: 'NYC rental listings are massive and fragmented, making it difficult to understand how neighborhood locations, room types, and availability drive rental prices.',
+  method: 'Performed data cleaning (handling nulls and duplicates), exploratory data analysis (EDA with Seaborn/Matplotlib), feature encoding, and trained Machine Learning models (Linear Regression vs. Decision Tree Regression) using Scikit-Learn.',
+  result: 'Found that Manhattan features the highest average prices, especially for Entire home/apt ($249+). Decision Tree Regression outperformed Linear Regression in capturing price variance (R² = 0.253 vs 0.075).',
+  
+  code: 'https://github.com/ใส่ยูสเซอร์และชื่อเรโปของเตงที่นี่',
+  
+  image: '',
+  links: [],
+  
+  metrics: [
+    ['Dataset Size', '48,895 Listings'],
+    ['Top Borough (Price)', 'Manhattan ($249 avg for entire home)'],
+    ['Best Model R²', 'Decision Tree (R² = 0.253)']
+  ]
+},{
+  id: 'supermarket-sales-eda',
+  title: 'Supermarket Sales: Exploratory Data Analysis & Visualization',
+  cats: ['Descriptive', 'EDA', 'R Programming'],
+  tools: 'R · ggplot2 · dplyr · Exploratory Data Analysis (EDA)',
+  desc: 'Conducted an in-depth exploratory data analysis on 1,000 supermarket transaction records to uncover customer purchasing behavior, branch performance, and payment trends.',
+  problem: 'Understanding multi-branch retail performance and customer preferences requires analyzing complex interactions between product lines, payment methods, and customer types.',
+  method: 'Cleaned and preprocessed transaction data (handling dates, times, and types using R). Generated over 15 distinct visualizations using ggplot2 (including boxplots, violin plots, 2D density, and grouped bar charts) to analyze revenue drivers, customer satisfaction, and product lines across branches (A, B, C).',
+  result: 'Identified that Ewallet and Credit Card dominate payment methods (~34% each), branch C uniquely generates higher revenue from Member customers compared to Normal ones, and product line profitability varies significantly by customer segment.',
+  
+  // โค้ด R ตัวอย่างจากการทำ EDA ในรายงานของเตง
+  code: 'https://github.com/ใส่ยูสเซอร์และชื่อเรโปของเตงที่นี่',
+  image: '',
+  links: [],
+  
+  metrics: [
+    ['Dataset Size', '1,000 Transactions (3 Branches)'],
+    ['Top Payment', 'Ewallet (34.7%) & Credit Card (34.1%)'],
+    ['Key Insight', 'Branch C leads in Member revenue']
+  ]
+},{
+  id: 'drug-classification-ml',
+  title: 'Predicting Appropriate Drug Categories Using Machine Learning',
+  cats: ['ML/AI', 'Machine Learning', 'R','Data Exploration'],
+  tools: 'R · Classification Tree · KNN · SVM · PCA · Hyperparameter Tuning',
+  desc: 'Compared and evaluated machine learning classifiers to predict optimal drug categories (A, B, C, X, Y) based on patient health profiles and physiological metrics.',
+  problem: 'Selecting appropriate medications is critical to treatment efficacy and safety, yet manual prescription can be complex and prone to errors when dealing with multi-variable patient data.',
+  method: 'Analyzed 200 patient records containing age, sex, blood pressure, cholesterol, and Na-to-K ratios. Implemented data preprocessing (outlier handling via IQR), trained Classification Tree, KNN, and SVM (RBF kernel) models, performed 10-fold cross-validation, and applied PCA for decision boundary visualization.',
+  result: 'SVM achieved exceptional predictive accuracy (up to 97.22% after tuning with outlier cleaning), outperforming KNN and providing robust clinical decision support boundaries.',
+  
+  // โค้ด R ตัวอย่างการสร้างและปรับแต่งโมเดล Machine Learning จากรายงานของเตง
+  code: 'https://github.com/ใส่ยูสเซอร์และชื่อเรโปของเตงที่นี่',
+  
+  image: '',
+  links: [],
+  
+  metrics: [
+    ['Dataset Size', '200 Patient Records (5 Drug Classes)'],
+    ['Best Classifier', 'SVM (Radial Kernel)'],
+    ['Peak Accuracy', '97.22% (After Outlier Cleaning & Tuning)']
+  ]
+},{
+  id: 'anime-data-dashboard',
+  title: 'Exploratory Data Analysis & Interactive Anime Performance Dashboard',
+  cats: ['Data Analysis', 'Data Visualization', 'Dashboard', 'Statistics'],
+  tools: ' Data Visualization · Excel Dashboard',
+  desc: 'Analyzed MyAnimeList dataset containing thousands of titles to uncover trends in ratings, genres, studio performance, and popularity metrics, summarized through an interactive dashboard.',
+  problem: 'With thousands of anime series available globally, understanding viewer preferences, rating distributions, and factors driving popularity can be overwhelming for creators, streaming platforms, and enthusiasts without structured analytics.',
+  method: 'Processed and cleaned multi-variable anime datasets using Python (Pandas) to handle missing values and filter attributes such as genres, studio production counts, source material types, and viewer scores. Built an interactive Excel Dashboard featuring custom KPIs, conditional formatting, and multi-tab summaries.',
+  result: 'Delivered deep insights into top-performing studios and genres, identifying strong correlations between source adaptation types (e.g., Manga vs. Original) and audience reception metrics.',
+  
+  // ตัวอย่างโค้ด Python สำหรับวิเคราะห์ข้อมูล Anime
+  code: ' ',
+  
+  image: '<img src="anime dashboard.jpg" alt="Project Preview" style="width: 100%; max-height: 450px; border-radius: 8px; object-fit: cover; display: block; margin: 10px 0;">',
+  links: [ ],
+  
+  metrics: [
+    ['Dataset Scope', 'Global Anime Titles & Ratings'],
+    ['Key Focus', 'Genre & Studio Performance Analysis'],
+    ['Output', 'Interactive Multi-Tab Excel Dashboard']
+  ]
+},{
+  id: 'sales-business-dashboard',
+  title: 'Sales Performance & Business Analytics Dashboard',
+  cats: ['Data Analysis','Data Visualization ', 'Business Intelligence', 'Dashboard', 'Statistics'],
+  tools: 'Data Visualization · Excel Dashboard · Business Analytics',
+  desc: 'Analyzed sales transactional datasets to identify revenue drivers, regional performance trends, and key product categories, summarized through an interactive business dashboard.',
+  problem: 'Tracking multi-channel sales data without centralized analytics makes it difficult for businesses to identify top-performing regions, optimize product lines, and forecast future revenue accurately.',
+  method: 'Cleaned and structured sales datasets using Python and Excel, performing exploratory data analysis (EDA) on transactional records, customer segments, and temporal sales trends. Designed an interactive dashboard with KPIs and dynamic visual breakdowns.',
+  result: 'Uncovered high-margin product categories and regional sales concentrations, providing actionable insights for inventory planning and revenue optimization strategies.',
+  
+  // ตัวอย่างโค้ด Python สำหรับวิเคราะห์ข้อมูล Sales
+  code: ' ',
+  image: '<img src="sales dashboard.jpg" alt="Project Preview" style="width: 100%; max-height: 450px; border-radius: 8px; object-fit: cover; display: block; margin: 10px 0;">',
+  links: [ ],
+  
+  metrics: [
+    ['Analysis Scope', 'Transactional Sales & Regional Performance'],
+    ['Key Focus', 'Revenue Optimization & KPI Tracking'],
+    ['Output', 'Interactive Business Analytics Dashboard']
+  ]
+},{
+  id: 'olympic-athlete-powerbi-dashboard',
+  title: 'Olympic Athlete Performance & Historical Analytics Dashboard',
+  cats: ['Data Visualization', 'Power BI', 'Sports Analytics'],
+  tools: 'Power BI · Data Visualization · Interactive Map ',
+  desc: 'Developed an interactive Power BI dashboard tracking historical Olympic athlete data, medal distributions, seasonal trends, and global host city performances.',
+  problem: 'Analyzing decades of multi-dimensional Olympic records—spanning athletes, sports, host countries, and medal counts—can be difficult without an intuitive interface that connects geographical mapping with performance trends.',
+  method: 'Built a dynamic Power BI report featuring interactive world maps, clustered column charts for city-wise medal breakdowns, seasonal comparisons (Summer vs. Winter), and proportional pie charts for medal distribution analytics.',
+  result: 'Provided a comprehensive visual exploration tool that effectively highlights historical trends, host city distributions, and athlete medal achievements across generations of Olympic games.',
+  
+  // ตัวอย่างโค้ดหรือค่าว่าง
+  code: ' ',
+  
+  image: '<img src="athlete olympic dashboard.jpg" alt="Project Preview" style="width: 100%; max-height: 450px; border-radius: 8px; object-fit: cover; display: block; margin: 10px 0;">',
+  links: [
+    { type: 'powerbi', label: 'View Interactive Olympic Dashboard', url: 'https://app.powerbi.com/view?r=eyJrIjoiNTI2OWUzNzQtYzU5OS00ZjYyLWJhZGUtZmFhYWQxNzcyZDI0IiwidCI6IjIxM2U0OTFkLTQzZTMtNGE4Yy1hYzJkLThhMjZlZDg4NWUwZiIsImMiOjEwfQ%3D%3D' }
+  ],
+  
+  metrics: [
+    ['Platform', 'Power BI Service'],
+    ['Key Focus', 'Sports Analytics & Geospatial Data Visualization'],
+    ['Output', 'Interactive Web-Accessible Dashboard']
+  ]
+},{
+  id: 'anime-powerbi-dashboard',
+  title: 'Interactive Anime Performance & Analytics Power BI Dashboard',
+  cats: ['Data Visualization', 'Business Intelligence', 'Power BI', 'Dashboard'],
+  tools: 'Power BI · Interactive Visualizations',
+  desc: 'Designed an interactive Power BI dashboard to analyze global anime ratings, release trends, genre popularity, and top studio rankings based on multi-variable datasets.',
+  problem: 'Navigating through thousands of anime records without dynamic filtering makes it challenging to identify top-tier titles, analyze production trends over the decades, and correlate ratings with target demographics.',
+  method: 'Built a comprehensive Power BI report featuring interactive slicers (Episodes, Years, Months, Genres, and Types), custom KPI cards highlighting top-scored titles and audience population metrics, area charts for release trends, and donut charts for rating distributions.',
+  result: 'Delivered an engaging, user-friendly exploratory tool that offers deep structural insights into anime industry growth, studio rankings, and viewer reception patterns.',
+  
+  // โค้ดหรือค่าว่าง
+  code: ' ',
+  
+  image: '<img src="anime dashboard powerBI.jpg" alt="Project Preview" style="width: 100%; max-height: 450px; border-radius: 8px; object-fit: cover; display: block; margin: 10px 0;">',
+  links: [
+    { type: 'powerbi', label: 'View Interactive Anime Dashboard', url: 'https://app.powerbi.com/view?r=eyJrIjoiYWQ1ZDEwODgtMDdhOS00MmRlLThlOTYtZDkzZDljYjJjYjAzIiwidCI6IjIxM2U0OTFkLTQzZTMtNGE4Yy1hYzJkLThhMjZlZDg4NWUwZiIsImMiOjEwfQ%3D%3D' }
+  ],
+  
+  metrics: [
+    ['Platform', 'Power BI Service'],
+    ['Key Focus', 'Entertainment Data Analytics & Dynamic Filtering'],
+    ['Output', 'Web-Accessible Interactive Report']
+  ]
+},{
+  id: 'asian-series-powerbi-dashboard',
+  title: 'The Top of Asian Series - Regional Performance & Analytics Dashboard',
+  cats: ['Data Visualization', 'Business Intelligence', 'Power BI', 'Entertainment Analytics'],
+  tools: 'Power BI · Data Visualization ',
+  desc: 'Developed an interactive Power BI dashboard analyzing top-rated Asian television series, focusing on regional distributions, episode averages, and highest-rated titles across countries.',
+  problem: 'Evaluating cross-country Asian series datasets—comparing ratings, episode lengths, and production countries—can be complex without centralized filters and geospatial visual intelligence.',
+  method: 'Built a dynamic Power BI report featuring custom KPI highlight cards ("Move to Heaven" as top series from South Korea with a 9.20 rating), interactive country/year/name slicers, proportional donut charts for country proportions, horizontal bar charts for average episodes by country, and a geospatial world map integration.',
+  result: 'Provided a comprehensive exploratory tool that highlights regional contents, episode count distributions, and top-tier drama rankings across Asian territories.',
+  
+  // โค้ดหรือค่าว่าง
+  code: ' ',
+  
+  image: '<img src="the top of asian series.jpg" alt="Project Preview" style="width: 100%; max-height: 450px; border-radius: 8px; object-fit: cover; display: block; margin: 10px 0;">',
+  links: [
+    { type: 'powerbi', label: 'View Interactive Asian Series Dashboard', url: 'https://app.powerbi.com/view?r=eyJrIjoiNmU0ZDAwNGEtYTA1NC00YWM1LTg1MjgtYjlmZWQyNzNlMTViIiwidCI6IjIxM2U0OTFkLTQzZTMtNGE4Yy1hYzJkLThhMjZlZDg4NWUwZiIsImMiOjEwfQ%3D%3D' }
+  ],
+  
+  metrics: [
+    ['Platform', 'Power BI Service'],
+    ['Key Focus', 'Entertainment Analytics & Geospatial Mapping'],
+    ['Output', 'Web-Accessible Interactive Report']
+  ]
+}];
+
+const skills = {
+R: 'Nonparametric SPC / DEWMA-SR research, cleaning ',
+Python: 'Web scraping, cleaning & ML',
+SQL: 'Query optimization & warehousing',
+'Power BI': 'Interactive executive dashboards & DAX',
+SPC: 'Quality monitoring and anomaly detection',
+'Time Series': 'Forecasting and SARIMA patterns',
+Tableau: 'Exploratory visual storytelling',
+'Excel': 'Repeatable reporting and analysis',
+'Machine Learning': 'Predictive modeling and feature insights'
+};
+
+function goToPage(name) {
+  document.querySelectorAll('.page').forEach(x => x.classList.toggle('active', x.id === name));
+  document.querySelectorAll('[data-page]').forEach(x => x.classList.toggle('active', x.dataset.page === name));
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+
+function renderProjects(filter = 'All') {
+  projectGrid.innerHTML = projects
+    .filter(p => filter === 'All' || p.cats.includes(filter))
+    .map(p => `
+      <article class="card" data-id="${p.id}">
+        ${p.cats.map(c => `<span class="tag">${c}</span>`).join("")}
+        <h3>${p.title}</h3>
+        <p class="muted">${p.desc}</p>
+        <p class="meta">${p.tools}</p>
+      </article>
+    `).join("");
+
+  document.querySelectorAll('[data-id]').forEach(x => {
+    x.onclick = () => showDetail(x.dataset.id);
+  });
+}
+
+function showDetail(id) {
+  const p = projects.find(x => x.id === id);
+  goToPage('detail');
+  detailContent.innerHTML = `
+    <div class="kicker">Full case study</div>
+    <h1>${p.title}</h1>
+    <p class="lead">${p.desc}</p>
+    
+    <div style="margin: 15px 0 25px 0;">
+      <span class="tag" style="border-color: var(--accent); color: var(--accent);">Tools & Technologies</span>
+      <p class="muted" style="margin-top: 8px; font-weight: 600; color: var(--text);">${p.tools}</p>
+    </div>
+
+    <!-- ส่วนเนื้อหาหลักแบบ 2 คอลัมน์ (Problem, Methodology, Results, Metrics) -->
+    <div class="detailgrid">
+      <div>
+        <h2>Problem</h2>
+        <p class="muted">${p.problem}</p>
+        <h2>Methodology</h2>
+        <p class="muted">${p.method}</p>
+        
+        ${p.code && p.code.trim() !== '' ? `<h2>Code</h2><pre class="code">${p.code}</pre>` : ''}
+      </div>
+      <div>
+        <h2>Results</h2>
+        <p class="muted">${p.result}</p>
+        <div class="metrics">
+          ${p.metrics.map(m => `
+            <div class="metric">
+              <strong>${m[1]}</strong>
+              <span class="muted">${m[0]}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- ย้าย Image ให้ออกมาอยู่ข้างนอก 2 คอลัมน์ จะได้แสดงผลแบบเต็มความกว้างจอใหญ่ๆ -->
+    ${p.image && p.image.trim() !== '' ? `
+      <div style="margin-top: 40px; width: 100%;">
+        <h2>Project Preview / Visualization</h2>
+        <div style="margin-top: 15px; width: 100%; text-align: center;">
+          ${p.image}
+        </div>
+      </div>
+    ` : ''}
+
+    <!-- External Links อยู่ด้านล่างสุด -->
+    ${p.links && p.links.length > 0 ? `
+      <div style="margin-top: 30px;">
+        <h2>Links</h2>
+        <p class="ext">
+          ${p.links.map(l => `<a href="${l.url}" target="_blank">${l.text} ↗</a>`).join('')}
+        </p>
+      </div>
+    ` : ''}
+  `;
+}
+function filterSkill(skill) {
+  goToPage('projects');
+  renderProjects('All');
+  document.querySelectorAll('.filter').forEach(x => x.classList.remove('active'));
+  document.getElementById('projects').scrollIntoView({
+    behavior: 'smooth'
+  });
+  document.querySelectorAll('[data-id]').forEach(x => {
+    const p = projects.find(y => y.id === x.dataset.id);
+    x.style.display = p.tools.toLowerCase().includes(skill.toLowerCase()) || p.cats.some(c => skill.includes(c)) ? 'block' : 'none';
+  });
+}
+
+filters.innerHTML = ['All', 'Descriptive', 'Time Series', 'SPC', 'ML/AI', 'Dashboard'].map(x => `
+  <button class="filter ${x === 'All' ? 'active' : ''}" data-filter="${x}">${x}</button>
+`).join('');
+
+document.querySelectorAll('[data-filter]').forEach(x => x.onclick = () => {
+  document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+  x.classList.add('active');
+  renderProjects(x.dataset.filter);
+});
+
+skillGrid.innerHTML = Object.entries(skills).map(([k, v]) => `
+  <article class="card skillcard" data-skill="${k}">
+    <span class="tag">Skill</span>
+    <h3>${k}</h3>
+    <p class="muted">${v}</p>
+    <p class="meta">Click to filter projects →</p>
+  </article>
+`).join('');
+
+// แก้ไขจุดที่ผูก Event ให้เรียกใช้ filterSkill(x.dataset.skill) อย่างถูกต้อง
+document.querySelectorAll('[data-skill]').forEach(x => {
+  x.onclick = () => filterSkill(x.dataset.skill);
+});
+
+featuredGrid.innerHTML = projects.map(p => `
+  <article class="card" data-feature="${p.id}">
+    <span class="tag">Featured</span>
+    <h3>${p.title}</h3>
+    <p class="muted">${p.desc}</p>
+  </article>
+`).join('');
+
+document.querySelectorAll('[data-feature]').forEach(x => x.onclick = () => showDetail(x.dataset.feature));
+document.querySelectorAll('[data-page]').forEach(x => x.onclick = () => goToPage(x.dataset.page));
+document.querySelectorAll('[data-copy]').forEach(x => x.onclick = () => {
+  navigator.clipboard?.writeText(x.dataset.copy);
+  x.textContent = 'Copied ✓';
+  setTimeout(() => x.textContent = 'Copy', 1200);
+});
+
+back.onclick = () => goToPage('projects');
+renderProjects('All');
+
+goToPage('home');
+</script>
+</body>
+</html>
